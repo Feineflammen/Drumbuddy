@@ -11,7 +11,7 @@ Ein Schlagzeug als VST3-Instrument für Windows. Kein Baukasten-Sound, sondern e
 | Datei | Inhalt | Größe |
 |---|---|---|
 | [`DrumBuddy-Windows-x64.zip`](../../releases/latest/download/DrumBuddy-Windows-x64.zip) | das Plugin | ca. 1 MB |
-| [`DrumBuddy-Kit-Ollis-Set.zip`](../../releases/download/v0.2.0/DrumBuddy-Kit-Ollis-Set.zip) | Olli's Set, 448 WAVs (48 kHz, 24 Bit, Stereo) | ca. 650 MB |
+| [`DrumBuddy-Kit-Ollis-Set.zip`](../../releases/download/v0.2.0/DrumBuddy-Kit-Ollis-Set.zip) | Olli's Set, 448 WAVs (48 kHz, 24 Bit, Stereo) | ca. 510 MB |
 
 Plugin und Kit sind getrennt, damit ein Plugin-Update nur ein paar Megabyte groß ist. Das Kit lädst du einmal.
 
