@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:drumbuddy:kit:1",
+  "title": "DrumBuddy Kit v1",
+  "description": "Structural contract. Cross-reference, mapping, coverage, features and WAV rules in DRUMBUDDY_KIT_FORMAT.md are additionally mandatory.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "drumbuddy-kit"
+    },
+    "format_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kit_id": {
+      "$ref": "#/$defs/id"
+    },
+    "kit_name": {
+      "$ref": "#/$defs/text"
+    },
+    "kit_version": {
+      "$ref": "#/$defs/text"
+    },
+    "set_id": {
+      "$ref": "#/$defs/id"
+    },
+    "set_name": {
+      "$ref": "#/$defs/text"
+    },
+    "audio": {
+      "$ref": "#/$defs/audio"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "defaults": {
+      "$ref": "#/$defs/defaults"
+    },
+    "choke_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/choke_group"
+      },
+      "minItems": 0
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instrument"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "format",
+    "format_version",
+    "kit_id",
+    "kit_name",
+    "audio",
+    "instruments"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "gain": {
+      "type": "number",
+      "minimum": -96,
+      "maximum": 24
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "bit_depth": {
+          "enum": [
+            16,
+            24,
+            32
+          ]
+        },
+        "channels": {
+          "enum": [
+            1,
+            2
+          ]
+        }
+      },
+      "required": [
+        "sample_rate",
+        "bit_depth",
+        "channels"
+      ],
+      "additionalProperties": true
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "round_robin_mode": {
+          "const": "sequential"
+        },
+        "master_gain_db": {
+          "$ref": "#/$defs/gain"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "instrument_defaults": {
+      "type": "object",
+      "properties": {
+        "gain_db": {
+          "$ref": "#/$defs/gain"
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "midi": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "channel": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "note"
+      ],
+      "additionalProperties": true
+    },
+    "instrument_midi": {
+      "type": "object",
+      "properties": {
+        "default_note": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        }
+      },
+      "required": [
+        "default_note"
+      ],
+      "additionalProperties": true
+    },
+    "choke_group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "fade_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "id",
+        "fade_ms"
+      ],
+      "additionalProperties": true
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "sample_id": {
+          "$ref": "#/$defs/id"
+        },
+        "round_robin": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^samples/(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9_-]*\\.wav$",
+          "maxLength": 512
+        },
+        "channels": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "sample_id",
+        "round_robin",
+        "file"
+      ],
+      "additionalProperties": true
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "velocity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/text"
+        },
+        "velocity_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 127
+        },
+        "velocity_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 127
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sample"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "velocity_id",
+        "velocity_min",
+        "velocity_max",
+        "samples"
+      ],
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "generator": {
+          "$ref": "#/$defs/text"
+        },
+        "generator_version": {
+          "$ref": "#/$defs/text"
+        },
+        "processing_file": {
+          "const": "processing.json"
+        },
+        "export_scope": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "articulation": {
+      "type": "object",
+      "properties": {
+        "articulation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/text"
+        },
+        "midi": {
+          "$ref": "#/$defs/midi"
+        },
+        "choke_group": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "velocity_layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "articulation_id",
+        "display_name",
+        "midi",
+        "velocity_layers"
+      ],
+      "additionalProperties": true
+    },
+    "instrument": {
+      "type": "object",
+      "properties": {
+        "instrument_id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/text"
+        },
+        "size": {
+          "$ref": "#/$defs/text"
+        },
+        "midi": {
+          "$ref": "#/$defs/instrument_midi"
+        },
+        "defaults": {
+          "$ref": "#/$defs/instrument_defaults"
+        },
+        "articulations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/articulation"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "instrument_id",
+        "display_name",
+        "articulations"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "format": "drumbuddy-kit-selection-cases",
+  "version": 1,
+  "kit_id": "reference_kit",
+  "playback_sample_rate": 48000,
+  "initial_state": "fresh kit activation; neutral controls; RR indices start at 1 for each case",
+  "cases": [
+    {
+      "name": "velocity_boundaries_and_independent_rr",
+      "events": [
+        {
+          "event_id": "s1",
+          "frame": 0,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 1,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr01",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "s2",
+          "frame": 10,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 63,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr02",
+            "round_robin": 2,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "h1",
+          "frame": 20,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 64,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "hard",
+            "sample_id": "snare_hard_rr01",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "h2",
+          "frame": 30,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 127,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "hard",
+            "sample_id": "snare_hard_rr02",
+            "round_robin": 2,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "s3",
+          "frame": 40,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 32,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr01",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "k1",
+          "frame": 50,
+          "type": "note_on",
+          "channel": 10,
+          "note": 36,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "kick",
+            "articulation_id": "normal",
+            "velocity_id": "all",
+            "sample_id": "kick",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "h3",
+          "frame": 60,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "hard",
+            "sample_id": "snare_hard_rr01",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "zero",
+          "frame": 70,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 0,
+          "expected": null
+        },
+        {
+          "event_id": "unmapped",
+          "frame": 80,
+          "type": "note_on",
+          "channel": 10,
+          "note": 99,
+          "velocity": 100,
+          "expected": null
+        },
+        {
+          "event_id": "off",
+          "frame": 90,
+          "type": "note_off",
+          "channel": 10,
+          "note": 38,
+          "velocity": 100,
+          "expected": null
+        },
+        {
+          "event_id": "h4",
+          "frame": 100,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "hard",
+            "sample_id": "snare_hard_rr02",
+            "round_robin": 2,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "s4",
+          "frame": 110,
+          "type": "note_on",
+          "channel": 10,
+          "note": 38,
+          "velocity": 54,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr02",
+            "round_robin": 2,
+            "choked_event_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "omni_mapping_and_rr_share_across_channels",
+      "events": [
+        {
+          "event_id": "a",
+          "frame": 0,
+          "type": "note_on",
+          "channel": 1,
+          "note": 38,
+          "velocity": 10,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr01",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "b",
+          "frame": 10,
+          "type": "note_on",
+          "channel": 16,
+          "note": 38,
+          "velocity": 10,
+          "expected": {
+            "instrument_id": "snare",
+            "articulation_id": "center",
+            "velocity_id": "soft",
+            "sample_id": "snare_soft_rr02",
+            "round_robin": 2,
+            "choked_event_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "symmetric_choke_and_no_fade_extension",
+      "events": [
+        {
+          "event_id": "open_a",
+          "frame": 0,
+          "type": "note_on",
+          "channel": 10,
+          "note": 46,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "open",
+            "velocity_id": "all",
+            "sample_id": "hihat_open",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "closed_a",
+          "frame": 100,
+          "type": "note_on",
+          "channel": 10,
+          "note": 42,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "closed",
+            "velocity_id": "all",
+            "sample_id": "hihat_closed",
+            "round_robin": 1,
+            "choked_event_ids": [
+              "open_a"
+            ]
+          }
+        },
+        {
+          "event_id": "open_b",
+          "frame": 200,
+          "type": "note_on",
+          "channel": 10,
+          "note": 46,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "open",
+            "velocity_id": "all",
+            "sample_id": "hihat_open",
+            "round_robin": 1,
+            "choked_event_ids": [
+              "open_a",
+              "closed_a"
+            ]
+          }
+        },
+        {
+          "event_id": "kick",
+          "frame": 250,
+          "type": "note_on",
+          "channel": 10,
+          "note": 36,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "kick",
+            "articulation_id": "normal",
+            "velocity_id": "all",
+            "sample_id": "kick",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "closed_b",
+          "frame": 600,
+          "type": "note_on",
+          "channel": 10,
+          "note": 42,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "closed",
+            "velocity_id": "all",
+            "sample_id": "hihat_closed",
+            "round_robin": 1,
+            "choked_event_ids": [
+              "open_b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "same_frame_event_order",
+      "events": [
+        {
+          "event_id": "first",
+          "frame": 0,
+          "type": "note_on",
+          "channel": 10,
+          "note": 46,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "open",
+            "velocity_id": "all",
+            "sample_id": "hihat_open",
+            "round_robin": 1,
+            "choked_event_ids": []
+          }
+        },
+        {
+          "event_id": "second",
+          "frame": 0,
+          "type": "note_on",
+          "channel": 10,
+          "note": 42,
+          "velocity": 100,
+          "expected": {
+            "instrument_id": "hihat",
+            "articulation_id": "closed",
+            "velocity_id": "all",
+            "sample_id": "hihat_closed",
+            "round_robin": 1,
+            "choked_event_ids": [
+              "first"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

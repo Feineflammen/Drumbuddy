@@ -1,0 +1,11 @@
+# Builds und SDK (wird von scripts/fetch-sdk.ps1 geholt)
+build/
+build-*/
+dist/
+external/
+test-output/
+__pycache__/
+*.pyc
+# Kits und Audio gehören nicht ins Repo, sondern als Datei an ein Release
+*.wav
+*.zip

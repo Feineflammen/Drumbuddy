@@ -1,0 +1,91 @@
+name: Build
+
+# Baut DrumBuddy.vst3 für Windows x64 mit Visual Studio 2022 und dem
+# Steinberg-SDK aus docs/sdk-lock.txt und führt alle Tests aus.
+# - Bei jedem Push und Pull Request: Build und Tests, ZIP als Artefakt.
+# - Von Hand unter Actions → Build → „Run workflow“ mit Haken bei „release“:
+#   zusätzlich ein GitHub-Release v<Version> mit der Plugin-ZIP anlegen.
+#   Die Version kommt aus project(DrumBuddy VERSION x.y.z) in CMakeLists.txt.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release mit der Plugin-ZIP anlegen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: version
+        shell: pwsh
+        run: |
+          $m = Select-String -Path CMakeLists.txt -Pattern 'project\(DrumBuddy VERSION ([0-9.]+)'
+          if (-not $m) { throw "Version nicht gefunden" }
+          $v = $m.Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "DrumBuddy $v"
+
+      - name: Steinberg-SDK holen
+        shell: pwsh
+        run: ./scripts/fetch-sdk.ps1
+
+      - name: Konfigurieren
+        run: cmake -S . -B build-windows -G "Visual Studio 17 2022" -A x64
+
+      - name: Bauen
+        run: cmake --build build-windows --config Release --parallel 2
+
+      - name: Testen
+        run: ctest --test-dir build-windows -C Release --output-on-failure
+
+      - name: ZIP packen
+        id: zip
+        shell: pwsh
+        run: |
+          $bundle = "build-windows/VST3/Release/DrumBuddy.vst3"
+          if (-not (Test-Path "$bundle/Contents/x86_64-win/DrumBuddy.vst3")) { throw "Plugin fehlt in $bundle" }
+          New-Item -ItemType Directory dist/DrumBuddy | Out-Null
+          Copy-Item -Recurse $bundle dist/DrumBuddy/
+          Copy-Item LICENSE dist/DrumBuddy/LICENSE.txt
+          Copy-Item docs/LIESMICH-Plugin.txt dist/DrumBuddy/LIESMICH.txt
+          Compress-Archive -Path dist/DrumBuddy/* -DestinationPath DrumBuddy-Windows-x64.zip
+          $hash = (Get-FileHash DrumBuddy-Windows-x64.zip -Algorithm SHA256).Hash
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          Write-Host "SHA-256: $hash"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DrumBuddy-${{ steps.version.outputs.version }}-Windows-x64
+          path: DrumBuddy-Windows-x64.zip
+
+      - name: Release anlegen
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          $notes = @"
+          DrumBuddy $v als VST3-Instrument für Windows 10 und 11 (64 Bit).
+
+          Das Plugin braucht ein Kit. Ollis Set gibt es als eigene Datei ``DrumBuddy-Kit-Ollis-Set.zip`` am Release v0.2.0.
+
+          1. ``DrumBuddy-Windows-x64.zip`` entpacken und den ganzen Ordner ``DrumBuddy.vst3`` nach ``C:\Program Files\Common Files\VST3`` kopieren.
+          2. Das Kit nach ``Dokumente\DrumBuddy\Kits`` entpacken.
+          3. In der DAW die Plugins neu einlesen und DrumBuddy auf eine Instrumentenspur legen.
+
+          SHA-256 der Plugin-ZIP: ``${{ steps.zip.outputs.sha256 }}``
+          "@
+          gh release create "v$v" DrumBuddy-Windows-x64.zip --target "${{ github.sha }}" --title "DrumBuddy $v" --notes $notes

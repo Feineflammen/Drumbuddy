@@ -1,0 +1,31 @@
+#include <windows.h>
+
+101 RCDATA "ui/logo_drumbuddy.png"
+102 RCDATA "ui/background_bokeh.jpg"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,2,0,0
+ PRODUCTVERSION 0,2,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "DrumBuddy\0"
+            VALUE "FileDescription", "DrumBuddy VST3 drum sampler\0"
+            VALUE "FileVersion", "0.2.0\0"
+            VALUE "InternalName", "DrumBuddy\0"
+            VALUE "OriginalFilename", "DrumBuddy.vst3\0"
+            VALUE "ProductName", "DrumBuddy\0"
+            VALUE "ProductVersion", "0.2.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

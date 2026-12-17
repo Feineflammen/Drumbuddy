@@ -1,0 +1,35 @@
+DRUMBUDDY • VST3-Instrument für Windows 10 und 11 (64 Bit)
+
+Ein Schlagzeug für deine Musikprogramme: ein echtes Drumset, Schlag für
+Schlag aufgenommen.
+
+Installation
+1. Die DAW schließen.
+2. Den ganzen Ordner DrumBuddy.vst3 nach
+   C:\Program Files\Common Files\VST3 kopieren.
+3. Das Kit laden: DrumBuddy-Kit-Ollis-Set.zip von
+   https://github.com/Feineflammen/Drumbuddy/releases
+   und nach Dokumente\DrumBuddy\Kits entpacken. Den Ordner bei Bedarf anlegen.
+4. Die DAW starten, Plugins neu einlesen und DrumBuddy auf eine
+   Instrumentenspur legen. Unter LIBRARY erscheint Olli's Set.
+
+Ohne Kit bleibt das Plugin still. Weitere Kit-Ordner lassen sich unter
+LIBRARY hinzufügen.
+
+Datenorte
+- Kits: Dokumente\DrumBuddy\Library und Dokumente\DrumBuddy\Kits
+- Grundmix und Einstellungen: %APPDATA%\DrumBuddy
+- Der Mix eines Songs liegt im DAW-Projekt.
+
+Entfernen
+Den Ordner DrumBuddy.vst3 bei geschlossener DAW aus
+C:\Program Files\Common Files\VST3 löschen.
+
+Lizenz
+DrumBuddy ist freie Software unter der GNU General Public License,
+Version 3 (siehe LICENSE.txt). Quellcode und Bauanleitung:
+https://github.com/Feineflammen/Drumbuddy
+Enthält Teile des Steinberg VST 3 SDK (MIT-Lizenz). VST ist eine Marke der
+Steinberg Media Technologies GmbH; DrumBuddy ist kein Produkt von Steinberg.
+
+Hobbyprojekt ohne Gewähr. https://feineflammen.de
